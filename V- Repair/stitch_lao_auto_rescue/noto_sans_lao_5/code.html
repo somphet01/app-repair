@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+
+<html class="light" lang="lo"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-container": "#c6955e",
+                    "surface-container-high": "#e6e8ea",
+                    "surface-bright": "#f7f9fb",
+                    "secondary-fixed-dim": "#ffb77d",
+                    "outline": "#74777f",
+                    "on-primary-fixed-variant": "#2d476f",
+                    "secondary-container": "#fd8b00",
+                    "on-secondary-fixed": "#2f1500",
+                    "on-secondary-fixed-variant": "#6e3900",
+                    "surface-variant": "#e0e3e5",
+                    "on-primary-container": "#86a0cd",
+                    "on-error-container": "#93000a",
+                    "on-background": "#191c1e",
+                    "on-secondary": "#ffffff",
+                    "primary": "#002045",
+                    "primary-fixed": "#d6e3ff",
+                    "on-surface-variant": "#43474e",
+                    "error-container": "#ffdad6",
+                    "on-secondary-container": "#603100",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-highest": "#e0e3e5",
+                    "tertiary-fixed-dim": "#f2bc82",
+                    "on-error": "#ffffff",
+                    "surface": "#f7f9fb",
+                    "surface-tint": "#455f88",
+                    "on-primary-fixed": "#001b3c",
+                    "tertiary-fixed": "#ffddba",
+                    "on-tertiary-fixed-variant": "#633f0f",
+                    "tertiary-container": "#4f2e00",
+                    "primary-container": "#1a365d",
+                    "inverse-on-surface": "#eff1f3",
+                    "outline-variant": "#c4c6cf",
+                    "secondary": "#904d00",
+                    "inverse-surface": "#2d3133",
+                    "on-tertiary": "#ffffff",
+                    "background": "#f7f9fb",
+                    "surface-container": "#eceef0",
+                    "secondary-fixed": "#ffdcc3",
+                    "surface-container-low": "#f2f4f6",
+                    "surface-dim": "#d8dadc",
+                    "inverse-primary": "#adc7f7",
+                    "tertiary": "#321b00",
+                    "error": "#ba1a1a",
+                    "on-primary": "#ffffff",
+                    "on-surface": "#191c1e",
+                    "primary-fixed-dim": "#adc7f7",
+                    "on-tertiary-fixed": "#2b1700"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "12px",
+                    "gutter": "16px",
+                    "md": "16px",
+                    "container-padding": "20px",
+                    "base": "4px",
+                    "xs": "8px",
+                    "lg": "24px",
+                    "xl": "32px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Noto Sans Lao"],
+                    "label-sm": ["Noto Sans Lao"],
+                    "headline-md": ["Noto Sans Lao"],
+                    "title-lg": ["Noto Sans Lao"],
+                    "display-lg": ["Noto Sans Lao"],
+                    "body-md": ["Noto Sans Lao"]
+            },
+            "fontSize": {
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { -webkit-tap-highlight-color: transparent; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .chat-container { height: calc(100vh - 144px); }
+        body {
+          min-height: max(884px, 100dvh);
+          font-family: 'Noto Sans Lao', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center w-full px-container-padding h-16 fixed top-0 z-50 bg-surface border-b border-outline-variant shadow-sm">
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-primary hover:bg-surface-container-high transition-colors p-2 rounded-full">arrow_back</button>
+<div class="flex items-center gap-xs">
+<div class="relative">
+<img alt="Shop Profile" class="w-10 h-10 rounded-full object-cover border border-outline-variant" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPNMnp2Gukbak72HShlc_kkxSqpp2T6IiOLCd9cvfxzyazD4o202IgaWLqFJtNPv_j8e59pr0ipLvnyKCGIHT4_z4rGlcP6msZKzPC-R1jfSbcyIwxq2N2uwkddk0u_TVNWaFclJR1uErrPar5JREjchza8U5r98rnYVhNTL_72HXFVXx9rjSebYK10RD8QNvVxJMExSztLIdDzQ7wLwunmU9QQjaVSLgWLcXQCKnO7b7xNk8OBVR1YTBt1YUHGNOVqYEn9dDMhas6"/>
+<span class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-surface rounded-full"></span>
+</div>
+<div>
+<h1 class="font-title-lg text-body-lg text-primary font-bold">ຮ້ານ ສ້ອມແປງ ວຽງຈັນ</h1>
+<span class="font-label-sm text-green-600">ກຳລັງອອນລາຍ</span>
+</div>
+</div>
+</div>
+<div class="flex gap-xs">
+<button class="material-symbols-outlined text-primary p-2">call</button>
+<button class="material-symbols-outlined text-primary p-2">info</button>
+</div>
+</header>
+<!-- Main Content Canvas (Chat Area) -->
+<main class="chat-container pt-20 pb-4 px-container-padding overflow-y-auto flex flex-col gap-lg bg-surface-bright">
+<!-- Date Divider -->
+<div class="flex justify-center my-xs">
+<span class="bg-surface-container-high text-on-surface-variant px-md py-1 rounded-full font-label-sm">ມື້ນີ້</span>
+</div>
+<!-- Shop Message Bubble -->
+<div class="flex flex-col gap-xs max-w-[85%] self-start">
+<div class="bg-surface-container text-on-surface p-md rounded-2xl rounded-tl-none shadow-sm">
+<p class="font-body-md">ສະບາຍດີ! ມີຫຍັງໃຫ້ພວກເຮົາຊ່ວຍບໍ່? ພວກເຮົາພ້ອມໃຫ້ບໍລິການສ້ອມແປງລົດທຸກຊະນິດ.</p>
+</div>
+<span class="font-label-sm text-on-surface-variant ml-xs">09:15 AM</span>
+</div>
+<!-- User Message Bubble -->
+<div class="flex flex-col gap-xs max-w-[85%] self-end">
+<div class="bg-primary text-on-primary p-md rounded-2xl rounded-tr-none shadow-md">
+<p class="font-body-md">ສະບາຍດີ, ລົດຂ້ອຍມີບັນຫາເລື່ອງໝໍ້ໄຟ. ບໍ່ຮູ້ວ່າຮ້ານເປີດຢູ່ບໍ່?</p>
+</div>
+<span class="font-label-sm text-on-surface-variant mr-xs text-right">09:18 AM</span>
+</div>
+<!-- Shop Message Bubble with Image -->
+<div class="flex flex-col gap-xs max-w-[85%] self-start">
+<div class="bg-surface-container text-on-surface p-xs rounded-2xl rounded-tl-none shadow-sm overflow-hidden">
+<img alt="Service Area" class="w-full h-48 object-cover rounded-xl mb-xs" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxEwLNr2PW1uqB6na6b-u0ZNEzU7QGBmV9_a0JucNnvKc1IkaaWBaAMlnbsaXjopiuQs5nA5R6VbWOPdH1WRN5_CjYqHCvsUVC7784nbxFSJZ-y_pQzLUaVs4ndMxpY_VkD7Z_QVKU8zrzqZ-SN9D6p_hF4BZfbowPekQBYQ1roNqC2_FUx7Sntde6rrOnTSoAHWus2l28kqBBlKIeNBfBk-flxy1HnS_TxkF32I9bW-bgw6OyR4gYjk-WRhbSoiSH-IMx3YXH_I1I"/>
+<p class="font-body-md px-xs pb-xs">ເປີດຢູ່ເດີ້! ສາມາດເອົາມາໄດ້ເລີຍ ຫຼື ຈະໃຫ້ທີມງານພວກເຮົາອອກໄປກວດເຊັກໃຫ້ຢູ່ບ່ອນກໍ່ໄດ້.</p>
+</div>
+<span class="font-label-sm text-on-surface-variant ml-xs">09:20 AM</span>
+</div>
+<!-- Quick Response Chips -->
+<div class="flex gap-xs overflow-x-auto pb-xs scrollbar-hide no-scrollbar -mx-xs px-xs mt-auto">
+<button class="whitespace-nowrap bg-surface-container-high border border-outline-variant text-primary font-label-sm px-lg py-md rounded-full hover:bg-secondary-container hover:text-on-secondary-container transition-all flex-shrink-0">
+            ທ່ານຢູ່ໃສ?
+        </button>
+<button class="whitespace-nowrap bg-surface-container-high border border-outline-variant text-primary font-label-sm px-lg py-md rounded-full hover:bg-secondary-container hover:text-on-secondary-container transition-all flex-shrink-0">
+            ລາຄາເທົ່າໃດ?
+        </button>
+<button class="whitespace-nowrap bg-surface-container-high border border-outline-variant text-primary font-label-sm px-lg py-md rounded-full hover:bg-secondary-container hover:text-on-secondary-container transition-all flex-shrink-0">
+            ໃຊ້ເວລາດົນບໍ່?
+        </button>
+<button class="whitespace-nowrap bg-surface-container-high border border-outline-variant text-primary font-label-sm px-lg py-md rounded-full hover:bg-secondary-container hover:text-on-secondary-container transition-all flex-shrink-0">
+            ຂໍເບີໂທຕິດຕໍ່
+        </button>
+</div>
+</main>
+<!-- Bottom Input Section -->
+<footer class="fixed bottom-0 left-0 w-full z-50 bg-surface border-t border-outline-variant p-md flex flex-col gap-sm pb-safe">
+<div class="flex items-center gap-sm">
+<button class="material-symbols-outlined text-on-surface-variant bg-surface-container rounded-full p-3 hover:bg-surface-container-high active:scale-95 transition-all">
+            add
+        </button>
+<div class="flex-1 relative">
+<input class="w-full bg-surface-container-low border-none rounded-full py-3 px-lg text-body-md focus:ring-2 focus:ring-primary placeholder-on-surface-variant" placeholder="ພິມຂໍ້ຄວາມ..." type="text"/>
+</div>
+<button class="bg-secondary-container text-on-secondary-container w-12 h-12 rounded-full flex items-center justify-center active:scale-90 transition-all shadow-md">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+</footer>
+<!-- BottomNavBar (Filtered Out) -->
+<nav class="hidden">
+</nav>
+</body></html>

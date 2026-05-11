@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<html class="light" lang="lo"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#c6955e",
+                        "surface-container-high": "#e6e8ea",
+                        "surface-bright": "#f7f9fb",
+                        "secondary-fixed-dim": "#ffb77d",
+                        "outline": "#74777f",
+                        "on-primary-fixed-variant": "#2d476f",
+                        "secondary-container": "#fd8b00",
+                        "on-secondary-fixed": "#2f1500",
+                        "on-secondary-fixed-variant": "#6e3900",
+                        "surface-variant": "#e0e3e5",
+                        "on-primary-container": "#86a0cd",
+                        "on-error-container": "#93000a",
+                        "on-background": "#191c1e",
+                        "on-secondary": "#ffffff",
+                        "primary": "#002045",
+                        "primary-fixed": "#d6e3ff",
+                        "on-surface-variant": "#43474e",
+                        "error-container": "#ffdad6",
+                        "on-secondary-container": "#603100",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-highest": "#e0e3e5",
+                        "tertiary-fixed-dim": "#f2bc82",
+                        "on-error": "#ffffff",
+                        "surface": "#f7f9fb",
+                        "surface-tint": "#455f88",
+                        "on-primary-fixed": "#001b3c",
+                        "tertiary-fixed": "#ffddba",
+                        "on-tertiary-fixed-variant": "#633f0f",
+                        "tertiary-container": "#4f2e00",
+                        "primary-container": "#1a365d",
+                        "inverse-on-surface": "#eff1f3",
+                        "outline-variant": "#c4c6cf",
+                        "secondary": "#904d00",
+                        "inverse-surface": "#2d3133",
+                        "on-tertiary": "#ffffff",
+                        "background": "#f7f9fb",
+                        "surface-container": "#eceef0",
+                        "secondary-fixed": "#ffdcc3",
+                        "surface-container-low": "#f2f4f6",
+                        "surface-dim": "#d8dadc",
+                        "inverse-primary": "#adc7f7",
+                        "tertiary": "#321b00",
+                        "error": "#ba1a1a",
+                        "on-primary": "#ffffff",
+                        "on-surface": "#191c1e",
+                        "primary-fixed-dim": "#adc7f7",
+                        "on-tertiary-fixed": "#2b1700"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "12px",
+                        "gutter": "16px",
+                        "md": "16px",
+                        "container-padding": "20px",
+                        "base": "4px",
+                        "xs": "8px",
+                        "lg": "24px",
+                        "xl": "32px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Noto Sans Lao"],
+                        "label-sm": ["Noto Sans Lao"],
+                        "headline-md": ["Noto Sans Lao"],
+                        "title-lg": ["Noto Sans Lao"],
+                        "display-lg": ["Noto Sans Lao"],
+                        "body-md": ["Noto Sans Lao"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "title-lg": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "display-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Noto Sans Lao', sans-serif; }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen pb-32">
+<header class="flex justify-between items-center w-full px-container-padding h-16 fixed top-0 z-50 bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline shadow-sm">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary" data-icon="location_on">location_on</span>
+<span class="font-title-lg text-title-lg text-primary">ນະຄອນຫຼວງວຽງຈັນ</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-primary dark:text-primary-fixed-dim tracking-tight">V-Repair</h1>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-high transition-colors p-2 rounded-full" data-icon="notifications">notifications</button>
+</header>
+<main class="mt-20 px-container-padding space-y-lg">
+<section class="relative">
+<div class="flex items-center bg-surface-container-lowest rounded-xl border border-outline-variant px-md py-sm shadow-sm">
+<span class="material-symbols-outlined text-on-surface-variant mr-xs" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 w-full font-body-md text-body-md text-on-surface" placeholder="ຄົ້ນຫາຮ້ານສ້ອມແປງ..." type="text"/>
+</div>
+</section>
+<section class="grid grid-cols-3 gap-sm">
+<button class="flex flex-col items-center justify-center p-md bg-surface-container-low rounded-xl border border-outline-variant hover:border-primary transition-all active:scale-95 group">
+<div class="w-12 h-12 bg-primary-container rounded-full flex items-center justify-center mb-xs group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-on-primary" data-icon="motorcycle" style="font-variation-settings: 'FILL' 1;">motorcycle</span>
+</div>
+<span class="font-label-sm text-label-sm text-center text-on-surface">ຮ້ານສ້ອມລົດຈັກ</span>
+</button>
+<button class="flex flex-col items-center justify-center p-md bg-surface-container-low rounded-xl border border-outline-variant hover:border-primary transition-all active:scale-95 group">
+<div class="w-12 h-12 bg-primary-container rounded-full flex items-center justify-center mb-xs group-hover:bg-primary transition-colors">
+<span class="material-symbols-outlined text-on-primary" data-icon="directions_car" style="font-variation-settings: 'FILL' 1;">directions_car</span>
+</div>
+<span class="font-label-sm text-label-sm text-center text-on-surface">ຮ້ານສ້ອມລົດໃຫຍ່</span>
+</button>
+<button class="flex flex-col items-center justify-center p-md bg-secondary-container rounded-xl border border-secondary transition-all active:scale-95 shadow-lg shadow-secondary/20">
+<div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mb-xs">
+<span class="material-symbols-outlined text-on-secondary" data-icon="tow_truck" style="font-variation-settings: 'FILL' 1;">auto_towing</span>
+</div>
+<span class="font-label-sm text-label-sm text-center text-on-secondary">ບໍລິການລາກລົດ</span>
+</button>
+</section>
+<section>
+<div class="flex justify-between items-center mb-md">
+<h2 class="font-title-lg text-title-lg text-primary">ຮ້ານສ້ອມແປງໃກ້ຄຽງ</h2>
+<button class="text-primary font-label-sm text-label-sm">ເບິ່ງທັງໝົດ</button>
+</div>
+<div class="relative w-full h-48 rounded-xl overflow-hidden shadow-sm border border-outline-variant">
+<div class="absolute inset-0 bg-cover bg-center" data-location="Vientiane" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBnCLulvCZS0UpVew4wefXZ0WBGQbBW9HEtnO76YJ0FmcAB717rez2lzdjMe8C4i9Xlj3w_sTyWFlGv5np-x-W2hB3F4phngtpXxMoMvxwXg6g4rDIZvrrVAhl8AhxurUjRsh4gisXUIwiaz3DSuQ-F5oFFTnpG73l0CBUC-LI_0ITwGeLTnSfJgqpMpnHXYBldsRB81GhX2coIs7M4iAVbyMmo_kV7nRZeRWrekh4Q7JyL1ZLXAw4s-HiKLz8JEeQ7d9vWaduDAN6_')"></div>
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-sm py-xs rounded-full shadow-sm flex items-center gap-xs">
+<div class="w-2 h-2 bg-green-500 rounded-full"></div>
+<span class="text-[10px] font-semibold text-on-surface uppercase">Online</span>
+</div>
+</div>
+</section>
+<section>
+<div class="flex justify-between items-center mb-md">
+<h2 class="font-title-lg text-title-lg text-primary">ຮ້ານທີ່ແນະນໍາ</h2>
+</div>
+<div class="space-y-md">
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-[0px_4px_12px_rgba(0,0,0,0.05)] border border-outline-variant flex gap-md">
+<div class="w-24 h-24 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A professional car repair workshop in Laos with clean organized tools and a modern blue and white architectural design. High-key lighting emphasizes reliability and cleanliness. A skilled mechanic is visible in the background wearing a dark blue uniform. The overall mood is trustworthy and corporate." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBE1-o5-uJQX25x0MKJBydL80T0vhnBP5OsBDqICdwGneD91vFM5VRqe2Z8Wa72WVRdQFpv-VYYOnv8bDIN_u_07MXhJ2EH9UaKsfQv-rUW3DkEP6WyPEwaE-ZssuiqbVLJFORPBfi_UdVX6iG0X7iwwR3C2syhFlR3e76M86ihTQ0UFenYAUn8NSLC9XKXmxv6YSYjefOWwR7KdUws7Yil-Ewh85Xh1sCoEITTukLfUEhH88bELFNH1SnoZnaeIfdN4etAjoVS58dG"/>
+</div>
+<div class="flex-1 flex flex-col justify-between py-1">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="font-title-lg text-primary">ສ້ອມແປງ ໄຊຊະນະ</h3>
+<div class="bg-green-100 text-green-700 px-2 py-0.5 rounded text-[10px] font-bold">OPEN</div>
+</div>
+<div class="flex items-center text-on-surface-variant mt-1">
+<span class="material-symbols-outlined text-[16px] text-yellow-500" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-body-md ml-1">4.8</span>
+<span class="mx-2 text-outline">|</span>
+<span class="text-body-md">1.2 km</span>
+</div>
+</div>
+<div class="flex gap-xs mt-xs">
+<span class="px-2 py-0.5 bg-surface-container rounded-full text-[10px] text-on-surface-variant font-semibold">ລົດຈັກ</span>
+<span class="px-2 py-0.5 bg-surface-container rounded-full text-[10px] text-on-surface-variant font-semibold">ປ່ຽນຢາງ</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-[0px_4px_12px_rgba(0,0,0,0.05)] border border-outline-variant flex gap-md">
+<div class="w-24 h-24 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="A modern auto service center focused on motorcycle repairs with bright lighting and primary blue accents. Professional mechanical equipment is visible in a pristine environment. The atmosphere is efficient and technical, reflecting a high-quality service tier in a modern corporate style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUj5qyVu2qoXrAo5tphgWNAclWlY6ICG7nnSSB755BPPqulmInQ7Q0V5oySeykkWswkiL0cU4AKNenQuME3sxh0Djvn62YJ2fgTccUNKbFV8Nr_SvQwk-FVGdvLvUC1EbEDt7QsH8VmsA1gVTw4dxM0V3A-MgLub9OtajL5UuhOZPE0mnl0rc2EyPsqJBdDq8Gax-3wmxsdwXDDPULc0WrTNcsmI8zr5pPswvYhP4yUn2-7Vac0QQk3G7zSkWSPos_uYx6FKiEIx_8"/>
+</div>
+<div class="flex-1 flex flex-col justify-between py-1">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="font-title-lg text-primary">ອູ່ສ້ອມແປງ ມີໄຊ</h3>
+<div class="bg-green-100 text-green-700 px-2 py-0.5 rounded text-[10px] font-bold">OPEN</div>
+</div>
+<div class="flex items-center text-on-surface-variant mt-1">
+<span class="material-symbols-outlined text-[16px] text-yellow-500" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-body-md ml-1">4.5</span>
+<span class="mx-2 text-outline">|</span>
+<span class="text-body-md">2.5 km</span>
+</div>
+</div>
+<div class="flex gap-xs mt-xs">
+<span class="px-2 py-0.5 bg-surface-container rounded-full text-[10px] text-on-surface-variant font-semibold">ລົດໃຫຍ່</span>
+<span class="px-2 py-0.5 bg-surface-container rounded-full text-[10px] text-on-surface-variant font-semibold">ສ້ອມເຄື່ອງ</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-[0px_4px_12px_rgba(0,0,0,0.05)] border border-outline-variant flex gap-md opacity-75">
+<div class="w-24 h-24 rounded-lg overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover grayscale" data-alt="Exterior view of a professional car repair shop in Vientiane Laos during evening hours. The shop features glass windows and corporate branding with deep blue tones. Subtle warm lighting inside creates a professional yet closed appearance. High-quality architectural photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAunLuJRudoRlX3OEouUpS03liymE96qdCNvUZfUXSqsGmqx0roGcmTXBvrNpbNO3Y6lGZYMNsLMybZyRXbqlX8-tlT3SQj9-1iKC4NuIeOxKWRkLJsQDDSvAj1Gj_OuGDeoP7VJPyyYMLJ4wx3rGN3yCXe1Bsh4hROEnNhUS_qOp3kd-ZO-izD7AEzyhY9SSrRelH3Sj9O9ex_-SYr90Jv6---t0pRIenVrUs_N1O1jh2NF_N9UhcPfzYqpqJ5Cq2U7Usk5atFJ8J_"/>
+</div>
+<div class="flex-1 flex flex-col justify-between py-1">
+<div>
+<div class="flex justify-between items-start">
+<h3 class="font-title-lg text-primary">ສູນບໍລິການ ສິລິ</h3>
+<div class="bg-red-100 text-red-700 px-2 py-0.5 rounded text-[10px] font-bold">CLOSED</div>
+</div>
+<div class="flex items-center text-on-surface-variant mt-1">
+<span class="material-symbols-outlined text-[16px] text-yellow-500" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-body-md ml-1">4.2</span>
+<span class="mx-2 text-outline">|</span>
+<span class="text-body-md">3.8 km</span>
+</div>
+</div>
+<div class="flex gap-xs mt-xs">
+<span class="px-2 py-0.5 bg-surface-container rounded-full text-[10px] text-on-surface-variant font-semibold">ບໍລິການລາກລົດ</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-xs py-sm pb-safe bg-surface dark:bg-inverse-surface border-t border-outline-variant dark:border-outline bg-surface/95 backdrop-blur-sm rounded-t-xl shadow-[0px_-4px_12px_rgba(0,0,0,0.05)]">
+<div class="flex flex-col items-center justify-center bg-secondary-container dark:bg-secondary text-on-secondary-container dark:text-on-secondary rounded-full px-4 py-1 Active: scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="home" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-1 hover:text-primary dark:hover:text-primary-fixed-dim">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-label-sm text-label-sm">History</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-1 hover:text-primary dark:hover:text-primary-fixed-dim">
+<span class="material-symbols-outlined" data-icon="chat">chat</span>
+<span class="font-label-sm text-label-sm">Chat</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-1 hover:text-primary dark:hover:text-primary-fixed-dim">
+<span class="material-symbols-outlined" data-icon="storefront">storefront</span>
+<span class="font-label-sm text-label-sm">Shop</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant dark:text-surface-variant px-4 py-1 hover:text-primary dark:hover:text-primary-fixed-dim">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</div>
+</nav>
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-secondary-container text-on-secondary-container rounded-full shadow-xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-40 border-2 border-white">
+<span class="material-symbols-outlined text-[32px]" data-icon="emergency" style="font-variation-settings: 'FILL' 1;">emergency</span>
+</button>
+</body></html>

@@ -1,0 +1,1995 @@
+<!doctype html>
+<html lang="lo">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>V-Repair Laos Prototype</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Lao:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --primary: #08244a;
+        --primary-2: #1d4f7d;
+        --orange: #ff8900;
+        --orange-soft: #fff1df;
+        --green: #17a34a;
+        --green-soft: #dcfce7;
+        --red: #dc2626;
+        --red-soft: #fee2e2;
+        --ink: #111827;
+        --muted: #64748b;
+        --line: #d8dee8;
+        --surface: #f5f7fb;
+        --card: #ffffff;
+        --soft: #eef2f7;
+        --shadow: 0 12px 28px rgba(8, 36, 74, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Noto Sans Lao", system-ui, sans-serif;
+        color: var(--ink);
+        background:
+          linear-gradient(90deg, rgba(8, 36, 74, 0.06) 1px, transparent 1px),
+          linear-gradient(rgba(8, 36, 74, 0.05) 1px, transparent 1px),
+          #e9edf3;
+        background-size: 28px 28px;
+      }
+
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      .page {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+
+      .phone {
+        width: min(100%, 430px);
+        height: min(920px, calc(100vh - 48px));
+        min-height: 720px;
+        overflow: hidden;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        border: 1px solid rgba(8, 36, 74, 0.18);
+        border-radius: 30px;
+        background: var(--surface);
+        box-shadow: 0 30px 80px rgba(8, 36, 74, 0.25);
+      }
+
+      .topbar {
+        height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 18px;
+        background: rgba(255, 255, 255, 0.92);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        min-width: 0;
+        gap: 10px;
+      }
+
+      .brand-mark,
+      .icon-btn,
+      .nav button,
+      .fab {
+        display: grid;
+        place-items: center;
+      }
+
+      .brand-mark {
+        width: 40px;
+        height: 40px;
+        flex: 0 0 auto;
+        color: white;
+        border-radius: 12px;
+        background: var(--primary);
+      }
+
+      .brand h1 {
+        margin: 0;
+        color: var(--primary);
+        font-size: 22px;
+        line-height: 1;
+        letter-spacing: 0;
+      }
+
+      .brand p,
+      .section-head p,
+      .card p,
+      .small {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      .brand p {
+        margin-top: 4px;
+        font-size: 12px;
+      }
+
+      .icon-btn {
+        width: 44px;
+        height: 44px;
+        flex: 0 0 auto;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        color: var(--primary);
+        background: white;
+      }
+
+      main {
+        overflow: auto;
+        padding: 18px 18px 96px;
+      }
+
+      .screen {
+        display: none;
+      }
+
+      .screen.active {
+        display: block;
+      }
+
+      .hero {
+        padding: 18px;
+        border-radius: 20px;
+        color: white;
+        background: var(--primary);
+        box-shadow: var(--shadow);
+      }
+
+      .hero-top {
+        display: flex;
+        align-items: start;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .hero h2,
+      .section-head h2,
+      .card h3,
+      .shop-title h2,
+      .merchant-card h3 {
+        margin: 0;
+        letter-spacing: 0;
+      }
+
+      .hero h2 {
+        max-width: 280px;
+        font-size: 25px;
+        line-height: 1.35;
+      }
+
+      .hero p {
+        margin: 8px 0 0;
+        color: rgba(255, 255, 255, 0.78);
+        font-size: 14px;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 30px;
+        padding: 5px 10px;
+        border-radius: 999px;
+        white-space: nowrap;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .pill.open {
+        color: #07652d;
+        background: var(--green-soft);
+      }
+
+      .pill.closed {
+        color: #991b1b;
+        background: var(--red-soft);
+      }
+
+      .pill.orange {
+        color: #8a4300;
+        background: var(--orange-soft);
+      }
+
+      .quick-actions {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .service {
+        min-height: 108px;
+        padding: 12px 8px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 16px;
+        color: white;
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .service.active {
+        color: var(--ink);
+        border-color: var(--orange);
+        background: var(--orange);
+      }
+
+      .service svg {
+        width: 30px;
+        height: 30px;
+        margin-bottom: 8px;
+      }
+
+      .service span {
+        display: block;
+        font-size: 13px;
+        font-weight: 800;
+        line-height: 1.35;
+      }
+
+      .search {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 16px 0;
+        padding: 0 14px;
+        height: 54px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: white;
+      }
+
+      .search input {
+        width: 100%;
+        border: 0;
+        outline: 0;
+        background: transparent;
+      }
+
+      .filter-row {
+        display: flex;
+        gap: 8px;
+        overflow-x: auto;
+        padding: 2px 0 4px;
+        scrollbar-width: none;
+      }
+
+      .filter-row::-webkit-scrollbar {
+        display: none;
+      }
+
+      .filter-chip {
+        flex: 0 0 auto;
+        min-height: 38px;
+        padding: 7px 12px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--primary);
+        background: white;
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .filter-chip.active {
+        color: white;
+        border-color: var(--primary);
+        background: var(--primary);
+      }
+
+      .emergency-card {
+        display: grid;
+        gap: 12px;
+        margin: 16px 0 4px;
+        padding: 14px;
+        border: 1px solid rgba(255, 137, 0, 0.35);
+        border-radius: 18px;
+        background: linear-gradient(180deg, #fff8ef, #ffffff);
+        box-shadow: 0 10px 22px rgba(255, 137, 0, 0.13);
+      }
+
+      .emergency-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .emergency-head h3 {
+        margin: 0;
+        color: var(--primary);
+        font-size: 18px;
+      }
+
+      .mini-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+
+      .mini-card {
+        padding: 10px 8px;
+        border-radius: 14px;
+        text-align: center;
+        background: var(--soft);
+      }
+
+      .mini-card strong {
+        display: block;
+        color: var(--primary);
+        font-size: 16px;
+      }
+
+      .mini-card span {
+        color: var(--muted);
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 20px 0 12px;
+      }
+
+      .section-head h2 {
+        color: var(--primary);
+        font-size: 20px;
+      }
+
+      .link-btn {
+        border: 0;
+        color: var(--primary);
+        background: transparent;
+        font-weight: 800;
+      }
+
+      .map {
+        position: relative;
+        height: 210px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background:
+          linear-gradient(42deg, transparent 46%, rgba(8, 36, 74, 0.18) 47%, rgba(8, 36, 74, 0.18) 52%, transparent 53%),
+          linear-gradient(130deg, transparent 54%, rgba(29, 79, 125, 0.18) 55%, rgba(29, 79, 125, 0.18) 61%, transparent 62%),
+          linear-gradient(0deg, rgba(23, 163, 74, 0.14), rgba(23, 163, 74, 0.14)),
+          #dbeafe;
+      }
+
+      .map:before {
+        content: "Vientiane";
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        color: rgba(8, 36, 74, 0.52);
+        font-size: 28px;
+        font-weight: 800;
+        transform: translate(-50%, -50%);
+      }
+
+      .pin {
+        position: absolute;
+        width: 18px;
+        height: 18px;
+        border: 4px solid white;
+        border-radius: 999px;
+        background: var(--orange);
+        box-shadow: 0 8px 18px rgba(8, 36, 74, 0.25);
+      }
+
+      .pin.one {
+        left: 58%;
+        top: 34%;
+      }
+
+      .pin.two {
+        left: 31%;
+        top: 58%;
+        background: var(--green);
+      }
+
+      .pin.three {
+        left: 72%;
+        top: 67%;
+        background: var(--red);
+      }
+
+      .map-status {
+        position: absolute;
+        right: 12px;
+        top: 12px;
+      }
+
+      .nearby-list {
+        display: grid;
+        gap: 12px;
+      }
+
+      .shop-card {
+        display: grid;
+        grid-template-columns: 92px 1fr;
+        gap: 14px;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: white;
+      }
+
+      .shop-card.closed-card {
+        opacity: 0.72;
+      }
+
+      .thumb {
+        display: grid;
+        place-items: center;
+        min-height: 92px;
+        border-radius: 14px;
+        color: white;
+        background:
+          linear-gradient(rgba(8, 36, 74, 0.4), rgba(8, 36, 74, 0.55)),
+          url("https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=500&q=80") center/cover;
+      }
+
+      .thumb.tow {
+        background:
+          linear-gradient(rgba(8, 36, 74, 0.42), rgba(8, 36, 74, 0.62)),
+          url("https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=500&q=80") center/cover;
+      }
+
+      .thumb.off {
+        filter: grayscale(1);
+      }
+
+      .thumb svg {
+        width: 36px;
+        height: 36px;
+        filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.25));
+      }
+
+      .shop-card h3 {
+        color: var(--primary);
+        font-size: 17px;
+        line-height: 1.35;
+      }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin: 8px 0 10px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      .tag-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .tag {
+        padding: 4px 8px;
+        border-radius: 999px;
+        color: #405166;
+        background: var(--soft);
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .card,
+      .merchant-card,
+      .form-card {
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: white;
+      }
+
+      .card {
+        padding: 16px;
+      }
+
+      .shop-cover {
+        height: 185px;
+        margin: -18px -18px 0;
+        background:
+          linear-gradient(rgba(8, 36, 74, 0.12), rgba(8, 36, 74, 0.48)),
+          url("https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=900&q=80") center/cover;
+      }
+
+      .shop-panel {
+        position: relative;
+        margin: -34px 0 16px;
+        padding: 18px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        background: white;
+        box-shadow: var(--shadow);
+      }
+
+      .shop-title {
+        display: flex;
+        align-items: start;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .shop-title h2 {
+        color: var(--primary);
+        font-size: 24px;
+        line-height: 1.25;
+      }
+
+      .actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        margin-top: 16px;
+      }
+
+      .primary-btn,
+      .secondary-btn,
+      .danger-btn {
+        min-height: 50px;
+        border-radius: 14px;
+        border: 1px solid transparent;
+        font-weight: 800;
+      }
+
+      .primary-btn {
+        color: white;
+        background: var(--primary);
+      }
+
+      .secondary-btn {
+        color: var(--ink);
+        background: var(--orange);
+      }
+
+      .danger-btn {
+        color: #991b1b;
+        border-color: #fecaca;
+        background: var(--red-soft);
+      }
+
+      .detail-grid {
+        display: grid;
+        gap: 12px;
+      }
+
+      .price-list {
+        display: grid;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .price-row {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px;
+        border-radius: 14px;
+        background: var(--soft);
+      }
+
+      .price-row strong {
+        color: #8a4300;
+      }
+
+      .trust-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-top: 12px;
+      }
+
+      .trust-item {
+        padding: 10px 8px;
+        border-radius: 14px;
+        text-align: center;
+        background: #f8fafc;
+      }
+
+      .trust-item b {
+        display: block;
+        color: var(--primary);
+      }
+
+      .hours {
+        display: grid;
+        gap: 10px;
+      }
+
+      .hours div {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .hours div:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+      }
+
+      .chat-wrap {
+        display: grid;
+        min-height: 100%;
+        grid-template-rows: auto 1fr auto;
+        gap: 12px;
+      }
+
+      .chat-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: white;
+      }
+
+      .avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 16px;
+        background:
+          linear-gradient(rgba(8, 36, 74, 0.15), rgba(8, 36, 74, 0.45)),
+          url("https://images.unsplash.com/photo-1613214149922-f1809c99b414?auto=format&fit=crop&w=300&q=80") center/cover;
+      }
+
+      .messages {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .bubble {
+        max-width: 82%;
+        padding: 13px 15px;
+        border-radius: 18px;
+        line-height: 1.55;
+        box-shadow: 0 6px 14px rgba(8, 36, 74, 0.06);
+      }
+
+      .bubble.in {
+        border-top-left-radius: 6px;
+        background: white;
+      }
+
+      .bubble.out {
+        align-self: flex-end;
+        color: white;
+        border-top-right-radius: 6px;
+        background: var(--primary);
+      }
+
+      .composer {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        gap: 10px;
+        align-items: center;
+        padding-top: 10px;
+      }
+
+      .composer input {
+        width: 100%;
+        height: 48px;
+        padding: 0 14px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        outline: 0;
+      }
+
+      .dashboard-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .merchant-card {
+        padding: 16px;
+      }
+
+      .merchant-card.wide {
+        grid-column: 1 / -1;
+      }
+
+      .merchant-card h3 {
+        color: var(--primary);
+        font-size: 28px;
+      }
+
+      .toggle-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .switch {
+        width: 58px;
+        height: 34px;
+        padding: 4px;
+        border: 0;
+        border-radius: 999px;
+        background: var(--orange);
+      }
+
+      .switch:before {
+        content: "";
+        display: block;
+        width: 26px;
+        height: 26px;
+        margin-left: auto;
+        border-radius: 999px;
+        background: white;
+      }
+
+      .request {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .request:last-child {
+        border-bottom: 0;
+      }
+
+      .status-board {
+        display: grid;
+        gap: 10px;
+        margin-top: 12px;
+      }
+
+      .status-job {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: center;
+        gap: 10px;
+        padding: 12px;
+        border-radius: 14px;
+        background: var(--soft);
+      }
+
+      .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 999px;
+        background: var(--orange);
+      }
+
+      .dot.green {
+        background: var(--green);
+      }
+
+      .history-list,
+      .profile-list {
+        display: grid;
+        gap: 12px;
+      }
+
+      .history-item,
+      .profile-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: white;
+      }
+
+      .history-item strong,
+      .profile-item strong {
+        color: var(--primary);
+      }
+
+      .profile-hero {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 14px;
+        align-items: center;
+        padding: 18px;
+        border-radius: 20px;
+        color: white;
+        background: var(--primary);
+        box-shadow: var(--shadow);
+      }
+
+      .profile-photo {
+        display: grid;
+        place-items: center;
+        width: 62px;
+        height: 62px;
+        border-radius: 20px;
+        color: var(--primary);
+        background: white;
+        font-size: 24px;
+        font-weight: 800;
+      }
+
+      .profile-hero h2 {
+        margin: 0;
+        font-size: 22px;
+      }
+
+      .profile-hero p {
+        margin: 4px 0 0;
+        color: rgba(255, 255, 255, 0.75);
+      }
+
+      .merchant-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .merchant-top h2 {
+        margin: 0;
+        color: var(--primary);
+        font-size: 22px;
+      }
+
+      .request-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-top: 10px;
+      }
+
+      .small-btn {
+        min-height: 38px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: white;
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .service-row {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 10px;
+        align-items: center;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .service-row:last-child {
+        border-bottom: 0;
+      }
+
+      .rescue-summary {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        margin: 14px 0;
+      }
+
+      .rescue-option {
+        min-height: 76px;
+        padding: 12px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        text-align: left;
+        color: var(--primary);
+        background: white;
+        font-weight: 800;
+      }
+
+      .rescue-option.active {
+        color: var(--ink);
+        border-color: var(--orange);
+        background: var(--orange-soft);
+      }
+
+      .notice {
+        display: none;
+        margin-top: 12px;
+        padding: 12px;
+        border-radius: 14px;
+        color: #07652d;
+        background: var(--green-soft);
+        font-weight: 800;
+      }
+
+      .notice.show {
+        display: block;
+      }
+
+      .data-preview {
+        overflow: auto;
+        max-height: 220px;
+        margin-top: 12px;
+        padding: 12px;
+        border-radius: 14px;
+        color: #dbeafe;
+        background: #0f172a;
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 11px;
+        line-height: 1.6;
+        white-space: pre-wrap;
+      }
+
+      .form-card {
+        padding: 16px;
+      }
+
+      .steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-bottom: 18px;
+      }
+
+      .step {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .step b {
+        display: grid;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        color: white;
+        border-radius: 999px;
+        background: var(--primary);
+      }
+
+      .step.active b {
+        color: var(--ink);
+        background: var(--orange);
+      }
+
+      .field {
+        display: grid;
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+
+      .field label {
+        color: var(--primary);
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      .field input,
+      .field select,
+      .field textarea {
+        width: 100%;
+        min-height: 48px;
+        padding: 11px 12px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        outline: 0;
+        background: white;
+      }
+
+      .upload {
+        display: grid;
+        place-items: center;
+        min-height: 150px;
+        margin: 12px 0;
+        border: 2px dashed #b8c2d2;
+        border-radius: 18px;
+        text-align: center;
+        background: #fbfcff;
+      }
+
+      .upload strong {
+        display: block;
+        color: var(--primary);
+        margin-top: 8px;
+      }
+
+      .nav {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 4px;
+        padding: 9px 12px 14px;
+        border-top: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.95);
+      }
+
+      .nav button {
+        min-height: 58px;
+        border: 0;
+        border-radius: 16px;
+        color: var(--ink);
+        background: transparent;
+        font-size: 11px;
+        font-weight: 800;
+      }
+
+      .nav svg {
+        width: 22px;
+        height: 22px;
+      }
+
+      .nav button.active {
+        color: var(--ink);
+        background: var(--orange);
+      }
+
+      .fab {
+        position: absolute;
+        right: 28px;
+        bottom: 96px;
+        width: 64px;
+        height: 64px;
+        border: 0;
+        border-radius: 50%;
+        color: white;
+        background: var(--orange);
+        box-shadow: 0 12px 24px rgba(255, 137, 0, 0.38);
+      }
+
+      .shell {
+        position: relative;
+      }
+
+      svg {
+        display: block;
+      }
+
+      @media (min-width: 980px) {
+        .page {
+          grid-template-columns: 430px minmax(360px, 520px);
+          gap: 40px;
+        }
+
+        .desktop-note {
+          display: block;
+        }
+      }
+
+      @media (max-width: 979px) {
+        .desktop-note {
+          display: none;
+        }
+      }
+
+      .desktop-note {
+        max-width: 520px;
+        padding: 26px;
+        border: 1px solid rgba(8, 36, 74, 0.16);
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.86);
+        box-shadow: 0 24px 80px rgba(8, 36, 74, 0.14);
+      }
+
+      .desktop-note h2 {
+        margin: 0 0 12px;
+        color: var(--primary);
+        font-size: 34px;
+        line-height: 1.25;
+      }
+
+      .desktop-note p {
+        margin: 0 0 18px;
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .desktop-note ul {
+        margin: 0;
+        padding-left: 20px;
+        line-height: 1.9;
+      }
+
+      @media (max-width: 520px) {
+        .page {
+          padding: 0;
+        }
+
+        .phone {
+          width: 100%;
+          height: 100vh;
+          min-height: 100vh;
+          border: 0;
+          border-radius: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <div class="shell">
+        <div class="phone">
+          <header class="topbar">
+            <div class="brand">
+              <div class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z" stroke="currentColor" stroke-width="2"/><path d="M9 10h6M12 7v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              </div>
+              <div>
+                <h1>V-Repair</h1>
+                <p>ຊ່ວຍຫາຮ້ານສ້ອມໃກ້ທ່ານ</p>
+              </div>
+            </div>
+            <button class="icon-btn" aria-label="ແຈ້ງເຕືອນ">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9Z" stroke="currentColor" stroke-width="2"/><path d="M10 21h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+          </header>
+
+          <main>
+            <section class="screen active" data-screen="home">
+              <div class="hero">
+                <div class="hero-top">
+                  <div>
+                    <h2>ລົດເສຍບໍ່ຕ້ອງກັງວົນ</h2>
+                    <p>ເລືອກບໍລິການ ເບິ່ງຮ້ານທີ່ເປີດ ແລະຕິດຕໍ່ໄດ້ທັນທີ</p>
+                  </div>
+                  <span class="pill orange">ດ່ວນ</span>
+                </div>
+                <div class="quick-actions">
+                  <button class="service" type="button">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M5 17a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM19 17a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" stroke="currentColor" stroke-width="2"/><path d="M7.5 14h6.5l-3-5h3l2 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    <span>ລົດຈັກ</span>
+                  </button>
+                  <button class="service" type="button">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M5 12 7 7h10l2 5v6H5v-6Z" stroke="currentColor" stroke-width="2"/><path d="M7 18v2M17 18v2M7 13h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                    <span>ລົດໃຫຍ່</span>
+                  </button>
+                  <button class="service active" type="button">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M3 16h9l3-5h3l3 5v3h-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M5 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" stroke="currentColor" stroke-width="2"/></svg>
+                    <span>ລາກລົດ</span>
+                  </button>
+                </div>
+              </div>
+
+              <label class="search">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="m21 21-4.3-4.3M19 11a8 8 0 1 1-16 0 8 8 0 0 1 16 0Z" stroke="#64748b" stroke-width="2" stroke-linecap="round"/></svg>
+                <input placeholder="ຄົ້ນຫາຮ້ານ ຫຼື ບໍລິການ..." />
+              </label>
+
+              <div class="filter-row" aria-label="ຕົວກອງຮ້ານ">
+                <button class="filter-chip active" type="button">ເປີດຢູ່</button>
+                <button class="filter-chip" type="button">ໃກ້ທີ່ສຸດ</button>
+                <button class="filter-chip" type="button">ມີລົດລາກ</button>
+                <button class="filter-chip" type="button">ຮັບງານດ່ວນ</button>
+                <button class="filter-chip" type="button">ຄະແນນສູງ</button>
+              </div>
+
+              <div class="emergency-card">
+                <div class="emergency-head">
+                  <div>
+                    <h3>ແຈ້ງເຫດດ່ວນ</h3>
+                    <p class="small">ບອກອາການລົດ ແລ້ວໃຫ້ຮ້ານໃກ້ສຸດຕິດຕໍ່ກັບ</p>
+                  </div>
+                  <span class="pill orange">3 ຂັ້ນຕອນ</span>
+                </div>
+                <div class="mini-grid">
+                  <div class="mini-card"><strong>12</strong><span>ນາທີຮອດ</span></div>
+                  <div class="mini-card"><strong>8</strong><span>ຮ້ານເປີດ</span></div>
+                  <div class="mini-card"><strong>24ຊມ.</strong><span>ລາກລົດ</span></div>
+                </div>
+                <button class="secondary-btn" data-go="rescue" type="button">ຂໍຄວາມຊ່ວຍເຫຼືອດ່ວນ</button>
+              </div>
+
+              <div class="section-head">
+                <div>
+                  <h2>ແຜນທີ່ຮ້ານໃກ້ຄຽງ</h2>
+                  <p class="small">ບໍລິເວນນະຄອນຫຼວງວຽງຈັນ</p>
+                </div>
+                <button class="link-btn" type="button">ເບິ່ງທັງໝົດ</button>
+              </div>
+              <div class="map" role="img" aria-label="ແຜນທີ່ຮ້ານສ້ອມໃນວຽງຈັນ">
+                <span class="pill open map-status">● ອອນລາຍ</span>
+                <span class="pin one"></span>
+                <span class="pin two"></span>
+                <span class="pin three"></span>
+              </div>
+
+              <div class="section-head">
+                <h2>ຮ້ານແນະນຳ</h2>
+                <button class="link-btn" data-go="shop" type="button">ລາຍລະອຽດ</button>
+              </div>
+              <div class="nearby-list">
+                <article class="shop-card" data-go="shop">
+                  <div class="thumb">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M4 15h16M6 15l2-5h8l2 5M7 18h.01M17 18h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                  </div>
+                  <div>
+                    <div class="shop-title">
+                      <h3>ວຽງຈັນ ສ້ອມແປງດ່ວນ</h3>
+                      <span class="pill open">ເປີດ</span>
+                    </div>
+                    <div class="meta">★ 4.8 · 1.2 km · ຮອດໃນ 12 ນາທີ · ຢືນຢັນແລ້ວ</div>
+                    <div class="tag-row"><span class="tag">ລົດໃຫຍ່</span><span class="tag">ແບັດເຕີຣີ</span><span class="tag">ນ້ຳມັນເຄື່ອງ</span></div>
+                  </div>
+                </article>
+                <article class="shop-card">
+                  <div class="thumb tow">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M4 16h8l3-5h3l3 5M6 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4ZM18 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                  </div>
+                  <div>
+                    <div class="shop-title">
+                      <h3>ລາກລົດ ອາຊີບ 24ຊມ.</h3>
+                      <span class="pill open">ເປີດ</span>
+                    </div>
+                    <div class="meta">★ 4.7 · 2.0 km · ບໍລິການດ່ວນ</div>
+                    <div class="tag-row"><span class="tag">ລາກລົດ</span><span class="tag">ສຸກເສີນ</span></div>
+                  </div>
+                </article>
+                <article class="shop-card closed-card">
+                  <div class="thumb off"></div>
+                  <div>
+                    <div class="shop-title">
+                      <h3>ສູນບໍລິການ ສິລິ</h3>
+                      <span class="pill closed">ປິດ</span>
+                    </div>
+                    <div class="meta">★ 4.2 · 3.8 km · ເປີດ 08:00</div>
+                    <div class="tag-row"><span class="tag">ລົດໃຫຍ່</span><span class="tag">ກວດເຊັກ</span></div>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <section class="screen" data-screen="shop">
+              <div class="shop-cover"></div>
+              <div class="shop-panel">
+                <div class="shop-title">
+                  <div>
+                    <h2>ວຽງຈັນ ສ້ອມແປງດ່ວນ</h2>
+                    <p>ບ້ານ ໂພນໄຊ, ເມືອງ ໄຊເສດຖາ</p>
+                  </div>
+                  <span class="pill open">ເປີດ</span>
+                </div>
+                <div class="meta">★ 4.8 (120 ຣີວິວ) · 1.2 km · ປະມານ 12 ນາທີ</div>
+                <div class="actions">
+                  <button class="primary-btn" type="button">ໂທຫາ</button>
+                  <button class="secondary-btn" data-go="chat" type="button">ແຊັດ</button>
+                </div>
+              </div>
+
+              <div class="detail-grid">
+                <div class="card">
+                  <h3>ບໍລິການຂອງຮ້ານ</h3>
+                  <div class="tag-row" style="margin-top: 12px">
+                    <span class="tag">ສ້ອມແປງລົດໃຫຍ່</span>
+                    <span class="tag">ປ່ຽນນ້ຳມັນເຄື່ອງ</span>
+                    <span class="tag">ປ່ຽນຢາງ</span>
+                    <span class="tag">ລະບົບໄຟຟ້າ</span>
+                  </div>
+                </div>
+                <div class="card">
+                  <h3>ລາຄາເລີ່ມຕົ້ນ</h3>
+                  <div class="price-list">
+                    <div class="price-row"><span>ກວດເຊັກອາການ</span><strong>50,000 ກີບ</strong></div>
+                    <div class="price-row"><span>ປ່ຽນນ້ຳມັນເຄື່ອງ</span><strong>150,000 ກີບ</strong></div>
+                    <div class="price-row"><span>ບໍລິການນອກສະຖານທີ່</span><strong>ຕົກລົງກັບຮ້ານ</strong></div>
+                  </div>
+                </div>
+                <div class="card">
+                  <h3>ຄວາມນ່າເຊື່ອຖື</h3>
+                  <div class="trust-grid">
+                    <div class="trust-item"><b>✓</b><span class="small">ຢືນຢັນເບີໂທ</span></div>
+                    <div class="trust-item"><b>4.8</b><span class="small">ຄະແນນ</span></div>
+                    <div class="trust-item"><b>120</b><span class="small">ຣີວິວ</span></div>
+                  </div>
+                </div>
+                <div class="card">
+                  <h3>ເວລາເປີດບໍລິການ</h3>
+                  <div class="hours" style="margin-top: 12px">
+                    <div><span>ຈັນ - ສຸກ</span><strong>08:00 - 17:30</strong></div>
+                    <div><span>ເສົາ</span><strong>09:00 - 16:00</strong></div>
+                    <div><span style="color: var(--red)">ອາທິດ</span><strong style="color: var(--red)">ປິດ</strong></div>
+                  </div>
+                </div>
+                <div class="card">
+                  <h3>ກ່ຽວກັບຮ້ານ</h3>
+                  <p style="margin-top: 8px; line-height: 1.75">ຮ້ານສ້ອມລົດມືອາຊີບ ຮັບງານດ່ວນ ມີຊ່າງພ້ອມຊ່ວຍ ແລະສາມາດນັດເວລາຜ່ານແອັບໄດ້.</p>
+                </div>
+                <div class="card">
+                  <h3>ຣີວິວລ່າສຸດ</h3>
+                  <p style="margin-top: 8px; line-height: 1.75">“ຮ້ານຕອບໄວ ຊ່າງມາຮອດຕາມເວລາ ແລະອະທິບາຍລາຄາກ່ອນສ້ອມ.”</p>
+                  <p class="small" style="margin-top: 8px">ນາງ ມະລິ · 2 ມື້ກ່ອນ</p>
+                </div>
+              </div>
+            </section>
+
+            <section class="screen" data-screen="chat">
+              <div class="chat-wrap">
+                <div class="chat-head">
+                  <div class="avatar"></div>
+                  <div>
+                    <h3 style="margin: 0; color: var(--primary)">ວຽງຈັນ ສ້ອມແປງດ່ວນ</h3>
+                    <p class="small"><span style="color: var(--green); font-weight: 800">● ກຳລັງອອນລາຍ</span></p>
+                  </div>
+                </div>
+                <div class="messages">
+                  <div class="bubble in">ສະບາຍດີ! ມີຫຍັງໃຫ້ພວກເຮົາຊ່ວຍບໍ?</div>
+                  <div class="bubble out">ລົດຂ້ອຍມີບັນຫາເລື່ອງໝໍ້ໄຟ. ຮ້ານເປີດຢູ່ບໍ?</div>
+                  <div class="bubble in">ເປີດຢູ່ເດີ. ສົ່ງຕຳແໜ່ງມາໄດ້ເລີຍ ຫຼືໂທຫາຮ້ານກໍໄດ້.</div>
+                  <div class="card">
+                    <h3>ຂໍ້ມູນດ່ວນ</h3>
+                    <p style="margin-top: 6px">ລູກຄ້າສາມາດສົ່ງຮູບລົດ, ຕຳແໜ່ງ ແລະເບີໂທໃຫ້ຮ້ານໄດ້.</p>
+                  </div>
+                </div>
+                <div class="composer">
+                  <button class="icon-btn" type="button">+</button>
+                  <input placeholder="ພິມຂໍ້ຄວາມ..." />
+                  <button class="icon-btn" style="background: var(--orange); color: white" type="button">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M22 2 11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m22 2-7 20-4-9-9-4 20-7Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+            <section class="screen" data-screen="rescue">
+              <div class="hero">
+                <div class="hero-top">
+                  <div>
+                    <h2>ແຈ້ງເຫດລົດເສຍ</h2>
+                    <p>ກອກຂໍ້ມູນສັ້ນໆ ແລ້ວສົ່ງໃຫ້ຮ້ານໃກ້ທ່ານຕິດຕໍ່ກັບ</p>
+                  </div>
+                  <span class="pill orange">ດ່ວນ</span>
+                </div>
+                <div class="rescue-summary">
+                  <button class="rescue-option active" type="button">ລົດສະຕາດບໍ່ຕິດ</button>
+                  <button class="rescue-option" type="button">ຢາງແຕກ</button>
+                  <button class="rescue-option" type="button">ໝໍ້ໄຟໝົດ</button>
+                  <button class="rescue-option" type="button">ຕ້ອງການລາກລົດ</button>
+                </div>
+              </div>
+
+              <div class="form-card" style="margin-top: 14px">
+                <form id="rescueForm">
+                  <div class="field">
+                    <label>ປະເພດລົດ</label>
+                    <select id="rescueVehicle">
+                      <option>ລົດໃຫຍ່</option>
+                      <option>ລົດຈັກ</option>
+                      <option>ລົດກະບະ</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label>ອາການລົດ</label>
+                    <textarea id="rescueProblem" rows="3">ລົດສະຕາດບໍ່ຕິດ ຄາດວ່າໝໍ້ໄຟມີບັນຫາ</textarea>
+                  </div>
+                  <div class="field">
+                    <label>ຕຳແໜ່ງປັດຈຸບັນ</label>
+                    <input id="rescueLocation" value="ໃກ້ຕະຫຼາດເຊົ້າ, ວຽງຈັນ" />
+                  </div>
+                  <div class="field">
+                    <label>ເບີໂທຕິດຕໍ່</label>
+                    <input id="rescuePhone" value="020 55XXX XXX" />
+                  </div>
+                  <div class="actions">
+                    <button class="primary-btn" data-go="home" type="button">ຍົກເລີກ</button>
+                    <button class="secondary-btn" type="submit">ສົ່ງຄຳຂໍ</button>
+                  </div>
+                  <div class="notice" id="rescueNotice">ສົ່ງຄຳຂໍແລ້ວ ຮ້ານໃກ້ທ່ານຈະເຫັນຄຳຂໍນີ້ໃນທັນທີ</div>
+                </form>
+              </div>
+
+              <div class="card" style="margin-top: 14px">
+                <h3>ຂັ້ນຕອນຫຼັງຈາກສົ່ງ</h3>
+                <div class="status-board">
+                  <div class="status-job"><span class="dot green"></span><div><strong>ສົ່ງຄຳຂໍ</strong><p>ຂໍ້ມູນຈະໄປຫາຮ້ານທີ່ເປີດໃກ້ທ່ານ</p></div><span class="pill open">1</span></div>
+                  <div class="status-job"><span class="dot"></span><div><strong>ຮ້ານຕອບກັບ</strong><p>ລູກຄ້າເລືອກໂທ ຫຼື ແຊັດກັບຮ້ານ</p></div><span class="pill orange">2</span></div>
+                  <div class="status-job"><span class="dot"></span><div><strong>ຕິດຕາມສະຖານະ</strong><p>ເບິ່ງງານໃນປະຫວັດການໃຊ້ບໍລິການ</p></div><span class="pill orange">3</span></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="screen" data-screen="history">
+              <div class="section-head" style="margin-top: 0">
+                <div>
+                  <h2>ປະຫວັດການໃຊ້ບໍລິການ</h2>
+                  <p class="small">ເກັບຂໍ້ມູນຮ້ານ ໃບບິນ ແລະສະຖານະງານ</p>
+                </div>
+              </div>
+              <div class="dashboard-grid">
+                <div class="merchant-card">
+                  <p>ໃຊ້ບໍລິການ</p>
+                  <h3>4</h3>
+                </div>
+                <div class="merchant-card">
+                  <p>ລວມຄ່າໃຊ້ຈ່າຍ</p>
+                  <h3 style="font-size: 22px">850,000</h3>
+                </div>
+              </div>
+              <div class="history-list" id="historyList" style="margin-top: 14px">
+                <div class="history-item">
+                  <div>
+                    <strong>ປ່ຽນນ້ຳມັນເຄື່ອງ</strong>
+                    <p class="small">ວຽງຈັນ ສ້ອມແປງດ່ວນ · 11 ພ.ພ. 2026</p>
+                  </div>
+                  <span class="pill open">ສຳເລັດ</span>
+                </div>
+                <div class="history-item">
+                  <div>
+                    <strong>ລາກລົດໄປຮ້ານ</strong>
+                    <p class="small">ລາກລົດ ອາຊີບ 24ຊມ. · 2 ພ.ພ. 2026</p>
+                  </div>
+                  <span class="pill orange">ມີໃບບິນ</span>
+                </div>
+                <div class="history-item">
+                  <div>
+                    <strong>ກວດເຊັກໝໍ້ໄຟ</strong>
+                    <p class="small">ສູນບໍລິການ ສິລິ · 28 ມ.ສ. 2026</p>
+                  </div>
+                  <span class="pill open">ສຳເລັດ</span>
+                </div>
+              </div>
+            </section>
+
+            <section class="screen" data-screen="profile">
+              <div class="profile-hero">
+                <div class="profile-photo">ລ</div>
+                <div>
+                  <h2>ລູກຄ້າ V-Repair</h2>
+                  <p>020 55XXX XXX · ນະຄອນຫຼວງວຽງຈັນ</p>
+                </div>
+              </div>
+              <div class="section-head">
+                <h2>ລົດຂອງຂ້ອຍ</h2>
+                <button class="link-btn" type="button">ເພີ່ມລົດ</button>
+              </div>
+              <div class="profile-list">
+                <div class="profile-item">
+                  <div>
+                    <strong>Toyota Vios</strong>
+                    <p class="small">ປ້າຍທະບຽນ ກຂ 1234 · ລົດໃຫຍ່</p>
+                  </div>
+                  <span class="pill open">ຫຼັກ</span>
+                </div>
+                <div class="profile-item">
+                  <div>
+                    <strong>Honda Wave</strong>
+                    <p class="small">ລົດຈັກ · ໃຊ້ບໍລິການ 2 ຄັ້ງ</p>
+                  </div>
+                  <span class="pill orange">ສຳຮອງ</span>
+                </div>
+              </div>
+              <div class="section-head">
+                <h2>ຕັ້ງຄ່າ</h2>
+              </div>
+              <div class="profile-list">
+                <div class="profile-item"><strong>ທີ່ຢູ່ປະຈຳ</strong><span class="small">ແກ້ໄຂ</span></div>
+                <div class="profile-item"><strong>ເບີໂທສຸກເສີນ</strong><span class="small">ເພີ່ມ</span></div>
+                <div class="profile-item" data-go="supabase"><strong>ຕັ້ງຄ່າ Supabase</strong><span class="small">ເຊື່ອມຖານຂໍ້ມູນ</span></div>
+                <div class="profile-item" data-go="merchant"><strong>ສຳລັບຮ້ານ</strong><span class="small">ເຂົ້າໜ້າຮ້ານ</span></div>
+                <div class="profile-item" data-go="register"><strong>ລົງທະບຽນຮ້ານ</strong><span class="small">ສະໝັກເປັນຮ້ານ</span></div>
+              </div>
+            </section>
+
+            <section class="screen" data-screen="supabase">
+              <div class="section-head" style="margin-top: 0">
+                <div>
+                  <h2>ຕັ້ງຄ່າ Supabase</h2>
+                  <p class="small">ໃສ່ Project URL ແລະ anon public key ເພື່ອບັນທຶກຄຳຂໍລົງຖານຂໍ້ມູນຈິງ</p>
+                </div>
+              </div>
+              <div class="form-card">
+                <div class="field">
+                  <label>Project URL</label>
+                  <input id="supabaseUrl" placeholder="https://xxxx.supabase.co" />
+                </div>
+                <div class="field">
+                  <label>anon public key</label>
+                  <textarea id="supabaseAnonKey" rows="4" placeholder="eyJhbGciOi..."></textarea>
+                </div>
+                <button class="secondary-btn" id="saveSupabaseConfig" style="width: 100%" type="button">ບັນທຶກການເຊື່ອມຕໍ່</button>
+                <div class="notice" id="supabaseNotice">ບັນທຶກແລ້ວ ຄຳຂໍໃໝ່ຈະຖືກສົ່ງໄປ Supabase</div>
+              </div>
+              <div class="card" style="margin-top: 14px">
+                <h3>ຂໍ້ຄວນຈຳ</h3>
+                <p style="margin-top: 8px; line-height: 1.75">ໃຊ້ແຕ່ anon public key ເທົ່ານັ້ນ. ຢ່າໃສ່ service_role key ໃນໜ້າເວັບ.</p>
+              </div>
+            </section>
+
+            <section class="screen" data-screen="merchant">
+              <div class="merchant-top">
+                <div>
+                  <h2>ສູນຈັດການຮ້ານ</h2>
+                  <p class="small">ວຽງຈັນ ສ້ອມແປງດ່ວນ</p>
+                </div>
+                <button class="small-btn" data-go="profile" type="button">ກັບຝັ່ງລູກຄ້າ</button>
+              </div>
+              <div class="merchant-card wide">
+                <div class="toggle-row">
+                  <div>
+                    <h3 style="font-size: 20px">ສະຖານະຮ້ານ</h3>
+                    <p>ເປີດໃຫ້ລູກຄ້າຕິດຕໍ່ຕອນນີ້</p>
+                  </div>
+                  <button class="switch" aria-label="ເປີດປິດຮ້ານ"></button>
+                </div>
+              </div>
+              <div class="dashboard-grid" style="margin-top: 12px">
+                <div class="merchant-card">
+                  <p>ແຊັດໃໝ່</p>
+                  <h3>12</h3>
+                </div>
+                <div class="merchant-card">
+                  <p>ຍອດເຂົ້າເບິ່ງ</p>
+                  <h3>1,452</h3>
+                </div>
+                <div class="merchant-card wide" style="background: var(--orange-soft)">
+                  <p>ຄຳຮ້ອງໃໝ່</p>
+                  <h3>5</h3>
+                </div>
+                <div class="merchant-card wide">
+                  <h3 style="font-size: 20px">ເວລາເປີດ-ປິດ</h3>
+                  <div class="hours" style="margin-top: 12px">
+                    <div><span>ຈັນ - ສຸກ</span><strong>08:00 - 18:00</strong></div>
+                    <div><span>ເສົາ</span><strong>09:00 - 16:00</strong></div>
+                    <div><span style="color: var(--red)">ອາທິດ</span><strong style="color: var(--red)">ປິດ</strong></div>
+                  </div>
+                  <button class="primary-btn" style="width: 100%; margin-top: 14px" type="button">ແກ້ໄຂເວລາ</button>
+                </div>
+                <div class="merchant-card wide">
+                  <h3 style="font-size: 20px">ຄຳຂໍໃໝ່</h3>
+                  <div id="merchantRequests"></div>
+                  <div class="request">
+                    <div>
+                      <strong>ທ້າວ ສົມພອນ</strong>
+                      <p>ລົດສະຕາດບໍ່ຕິດ · 1.8 km · ຕ້ອງການຊ່າງນອກສະຖານທີ່</p>
+                      <div class="request-actions">
+                        <button class="small-btn" type="button">ປະຕິເສດ</button>
+                        <button class="small-btn" style="color: white; border-color: var(--primary); background: var(--primary)" type="button">ຮັບງານ</button>
+                      </div>
+                    </div>
+                    <span class="pill orange">ໃໝ່</span>
+                  </div>
+                  <div class="request">
+                    <div>
+                      <strong>ນາງ ມະລິ</strong>
+                      <p>ຢາງແຕກ ຢູ່ໃກ້ຕະຫຼາດ · ສົ່ງຮູບແລ້ວ</p>
+                    </div>
+                    <span class="pill open">ຮັບແລ້ວ</span>
+                  </div>
+                </div>
+                <div class="merchant-card wide">
+                  <h3 style="font-size: 20px">ງານທີ່ກຳລັງດຳເນີນ</h3>
+                  <div class="status-board">
+                    <div class="status-job"><span class="dot green"></span><div><strong>ກວດເຊັກໝໍ້ໄຟ</strong><p>ຮັບລົດແລ້ວ · ນັດສົ່ງ 15:30</p></div><span class="pill open">ກຳລັງເຮັດ</span></div>
+                    <div class="status-job"><span class="dot"></span><div><strong>ລາກລົດໄປຮ້ານ</strong><p>ຊ່າງກຳລັງໄປຫາລູກຄ້າ</p></div><span class="pill orange">12 ນາທີ</span></div>
+                  </div>
+                </div>
+                <div class="merchant-card wide">
+                  <h3 style="font-size: 20px">ບໍລິການ ແລະ ລາຄາ</h3>
+                  <div class="service-row"><div><strong>ກວດເຊັກອາການ</strong><p>ໃຊ້ເວລາ 15-30 ນາທີ</p></div><span class="pill orange">50,000 ກີບ</span></div>
+                  <div class="service-row"><div><strong>ປ່ຽນນ້ຳມັນເຄື່ອງ</strong><p>ລວມຄ່າແຮງພື້ນຖານ</p></div><span class="pill orange">150,000 ກີບ</span></div>
+                  <div class="service-row"><div><strong>ອອກນອກສະຖານທີ່</strong><p>ຄິດຕາມໄລຍະທາງ</p></div><span class="pill orange">ຕົກລົງ</span></div>
+                  <button class="primary-btn" style="width: 100%; margin-top: 12px" type="button">ແກ້ໄຂບໍລິການ</button>
+                </div>
+                <div class="merchant-card wide">
+                  <h3 style="font-size: 20px">ໂປຣໂມຊັນຮ້ານ</h3>
+                  <p>ຕັ້ງສ່ວນຫຼຸດ ຫຼືໂປຣໂມຊັນໃຫ້ລູກຄ້າເຫັນໃນໜ້າຄົ້ນຫາ.</p>
+                  <button class="secondary-btn" style="width: 100%; margin-top: 12px" type="button">ເພີ່ມໂປຣໂມຊັນ</button>
+                </div>
+                <div class="merchant-card wide">
+                  <h3 style="font-size: 20px">ຄວາມພ້ອມຂອງໂປຣໄຟລ໌ຮ້ານ</h3>
+                  <div class="trust-grid">
+                    <div class="trust-item"><b>85%</b><span class="small">ຂໍ້ມູນຄົບ</span></div>
+                    <div class="trust-item"><b>✓</b><span class="small">ເບີໂທ</span></div>
+                    <div class="trust-item"><b>ລໍຖ້າ</b><span class="small">ເອກະສານ</span></div>
+                  </div>
+                </div>
+                <div class="merchant-card wide">
+                  <h3 style="font-size: 20px">ຂໍ້ມູນຄຳຂໍໃນລະບົບ</h3>
+                  <p>ສ່ວນນີ້ໃຊ້ກວດວ່າຂໍ້ມູນທີ່ລູກຄ້າສົ່ງຈະຖືກເກັບປະມານໃດໃນຖານຂໍ້ມູນຈິງ.</p>
+                  <pre class="data-preview" id="requestDataPreview">[]</pre>
+                </div>
+              </div>
+            </section>
+
+            <section class="screen" data-screen="register">
+              <div class="steps">
+                <div class="step"><b>1</b>ຂໍ້ມູນ</div>
+                <div class="step active"><b>2</b>ສະຖານທີ່</div>
+                <div class="step"><b>3</b>ຮູບພາບ</div>
+              </div>
+              <div class="form-card">
+                <h2 style="margin: 0 0 6px; color: var(--primary)">ລົງທະບຽນຮ້ານ</h2>
+                <p>ເພີ່ມຂໍ້ມູນຮ້ານໃຫ້ລູກຄ້າຫາເຈົ້າໄດ້ງ່າຍ.</p>
+                <div style="height: 14px"></div>
+                <div class="field">
+                  <label>ຊື່ຮ້ານ</label>
+                  <input value="ວຽງຈັນ ສ້ອມແປງດ່ວນ" />
+                </div>
+                <div class="field">
+                  <label>ປະເພດບໍລິການ</label>
+                  <select>
+                    <option>ຮ້ານສ້ອມລົດໃຫຍ່</option>
+                    <option>ຮ້ານສ້ອມລົດຈັກ</option>
+                    <option>ບໍລິການລາກລົດ</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>ເບີໂທ</label>
+                  <input value="020 55XXX XXX" />
+                </div>
+                <div class="field">
+                  <label>ທີ່ຢູ່ / ຕຳແໜ່ງ</label>
+                  <textarea rows="3">ຖະໜົນໄກສອນ, ນະຄອນຫຼວງວຽງຈັນ</textarea>
+                </div>
+                <div class="field">
+                  <label>ເວລາເປີດ-ປິດ</label>
+                  <input value="ຈັນ - ເສົາ 08:00 - 18:00" />
+                </div>
+                <div class="field">
+                  <label>ບໍລິການທີ່ຮັບເຮັດ</label>
+                  <textarea rows="3">ກວດເຊັກອາການ, ປ່ຽນນ້ຳມັນເຄື່ອງ, ປ່ຽນຢາງ, ຊ່ວຍນອກສະຖານທີ່</textarea>
+                </div>
+                <div class="field">
+                  <label>ເອກະສານຢືນຢັນຮ້ານ</label>
+                  <select>
+                    <option>ໃບທະບຽນການຄ້າ / ເອກະສານຮ້ານ</option>
+                    <option>ບັດປະຈຳຕົວເຈົ້າຂອງຮ້ານ</option>
+                    <option>ປ້າຍຮ້ານ ແລະ ຮູບໜ້າຮ້ານ</option>
+                  </select>
+                </div>
+                <div class="upload">
+                  <div>
+                    <svg width="38" height="38" viewBox="0 0 24 24" fill="none" style="margin: auto; color: var(--primary)"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2M7 9l5-5 5 5M12 4v12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    <strong>ອັບໂຫຼດຮູບຮ້ານ</strong>
+                    <p>ຮູບໜ້າຮ້ານ ແລະ ປ້າຍຮ້ານ</p>
+                  </div>
+                </div>
+                <button class="secondary-btn" style="width: 100%" type="button">ສົ່ງຄຳຂໍລົງທະບຽນ</button>
+                <button class="primary-btn" data-go="merchant" style="width: 100%; margin-top: 10px" type="button">ເບິ່ງຕົວຢ່າງໜ້າຮ້ານ</button>
+              </div>
+            </section>
+          </main>
+
+          <button class="fab" data-go="rescue" aria-label="ຂໍຄວາມຊ່ວຍເຫຼືອດ່ວນ">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+          </button>
+
+          <nav class="nav" aria-label="ເມນູຫຼັກ">
+            <button class="active" data-go="home" type="button">
+              <svg viewBox="0 0 24 24" fill="none"><path d="m3 10 9-7 9 7v10H6V10" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M10 20v-6h4v6" stroke="currentColor" stroke-width="2"/></svg>
+              ໜ້າຫຼັກ
+            </button>
+            <button data-go="shop" type="button">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16v14H4V6ZM4 10h16" stroke="currentColor" stroke-width="2"/><path d="M8 14h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              ຮ້ານ
+            </button>
+            <button data-go="chat" type="button">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 5h16v11H7l-3 3V5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+              ແຊັດ
+            </button>
+            <button data-go="history" type="button">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M4 5v6h6M5 19a8 8 0 1 0 1-12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              ປະຫວັດ
+            </button>
+            <button data-go="profile" type="button">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              ໂປຣໄຟລ໌
+            </button>
+          </nav>
+        </div>
+      </div>
+
+      <aside class="desktop-note">
+        <h2>ต้นแบบ V-Repair Laos ที่ต่อยอดแล้ว</h2>
+        <p>เวอร์ชันนี้รวมหน้าหลักที่สำคัญไว้ใน flow เดียว เหมาะสำหรับเอาไปคุยกับทีม ร้านซ่อม หรือใช้เป็นต้นแบบก่อนเริ่มทำระบบจริง.</p>
+        <ul>
+          <li>แยกบริการ: รถจักรยานยนต์, รถยนต์, ลากรถ</li>
+          <li>มีสถานะเปิด/ปิดร้าน ระยะทาง แผนที่ และปุ่มติดต่อ</li>
+          <li>มีหน้าแชท ฝั่งร้าน และฟอร์มลงทะเบียนร้าน</li>
+          <li>ใช้ฟอนต์ Noto Sans Lao และโทนสีที่เหมาะกับงานฉุกเฉิน</li>
+        </ul>
+      </aside>
+    </div>
+
+    <script>
+      const screens = document.querySelectorAll(".screen");
+      const navButtons = document.querySelectorAll("[data-go]");
+      const bottomNav = document.querySelectorAll(".nav button");
+      const rescueForm = document.getElementById("rescueForm");
+      const rescueNotice = document.getElementById("rescueNotice");
+      const merchantRequests = document.getElementById("merchantRequests");
+      const historyList = document.getElementById("historyList");
+      const requestDataPreview = document.getElementById("requestDataPreview");
+      const supabaseUrlInput = document.getElementById("supabaseUrl");
+      const supabaseAnonKeyInput = document.getElementById("supabaseAnonKey");
+      const saveSupabaseConfigButton = document.getElementById("saveSupabaseConfig");
+      const supabaseNotice = document.getElementById("supabaseNotice");
+
+      const savedRequests = JSON.parse(localStorage.getItem("vRepairRequests") || "[]");
+      const supabaseConfig = JSON.parse(localStorage.getItem("vRepairSupabaseConfig") || "{}");
+      savedRequests.forEach((request) => {
+        if (!request.status) request.status = "pending";
+      });
+      if (supabaseUrlInput) supabaseUrlInput.value = supabaseConfig.url || "";
+      if (supabaseAnonKeyInput) supabaseAnonKeyInput.value = supabaseConfig.anonKey || "";
+
+      function showScreen(name) {
+        screens.forEach((screen) => {
+          screen.classList.toggle("active", screen.dataset.screen === name);
+        });
+        bottomNav.forEach((button) => {
+          button.classList.toggle("active", button.dataset.go === name);
+        });
+        document.querySelector("main").scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function saveRequests(requests) {
+        localStorage.setItem("vRepairRequests", JSON.stringify(requests));
+      }
+
+      function getSupabaseConfig() {
+        return JSON.parse(localStorage.getItem("vRepairSupabaseConfig") || "{}");
+      }
+
+      async function supabaseFetch(path, options = {}) {
+        const config = getSupabaseConfig();
+        if (!config.url || !config.anonKey) return null;
+
+        const response = await fetch(`${config.url.replace(/\/$/, "")}/rest/v1/${path}`, {
+          ...options,
+          headers: {
+            apikey: config.anonKey,
+            Authorization: `Bearer ${config.anonKey}`,
+            "Content-Type": "application/json",
+            Prefer: "return=representation",
+            ...(options.headers || {}),
+          },
+        });
+
+        if (!response.ok) {
+          throw new Error(await response.text());
+        }
+
+        return response.status === 204 ? null : response.json();
+      }
+
+      async function getOrCreateDemoUser(phone) {
+        const encodedPhone = encodeURIComponent(phone);
+        const existing = await supabaseFetch(`app_users?phone=eq.${encodedPhone}&select=id,phone&limit=1`);
+        if (existing && existing[0]) return existing[0].id;
+
+        const created = await supabaseFetch("app_users", {
+          method: "POST",
+          body: JSON.stringify({
+            phone,
+            display_name: "ລູກຄ້າ V-Repair",
+            role: "customer",
+            city: "Vientiane",
+          }),
+        });
+        return created[0].id;
+      }
+
+      function mapVehicleType(vehicle) {
+        if (vehicle.includes("ລົດຈັກ")) return "motorcycle";
+        if (vehicle.includes("ກະບະ")) return "pickup";
+        if (vehicle.includes("ລົດໃຫຍ່")) return "car";
+        return "other";
+      }
+
+      function mapRequestType(problem) {
+        if (problem.includes("ລາກ")) return "towing";
+        if (problem.includes("ໝໍ້ໄຟ")) return "battery";
+        if (problem.includes("ຢາງ")) return "tire";
+        return "repair";
+      }
+
+      async function sendRequestToSupabase(request) {
+        const config = getSupabaseConfig();
+        if (!config.url || !config.anonKey) {
+          request.syncStatus = "local_only";
+          return;
+        }
+
+        try {
+          const customerId = await getOrCreateDemoUser(request.phone);
+          const created = await supabaseFetch("rescue_requests", {
+            method: "POST",
+            body: JSON.stringify({
+              customer_id: customerId,
+              request_type: mapRequestType(request.problem),
+              vehicle_type: mapVehicleType(request.vehicle),
+              problem_description: request.problem,
+              contact_phone: request.phone,
+              location_text: request.location,
+              status: "pending",
+            }),
+          });
+          request.supabaseId = created[0].id;
+          request.syncStatus = "synced";
+        } catch (error) {
+          request.syncStatus = "sync_error";
+          request.syncError = error.message;
+        }
+      }
+
+      function requestStatusLabel(status) {
+        if (status === "accepted") return { text: "ຮ້ານຮັບງານແລ້ວ", className: "open" };
+        if (status === "rejected") return { text: "ຮ້ານປະຕິເສດ", className: "closed" };
+        return { text: "ລໍຖ້າຮ້ານ", className: "orange" };
+      }
+
+      function syncLabel(syncStatus) {
+        if (syncStatus === "synced") return " · Supabase";
+        if (syncStatus === "sync_error") return " · ສົ່ງບໍ່ສຳເລັດ";
+        if (syncStatus === "saving") return " · ກຳລັງບັນທຶກ";
+        return " · ໃນເຄື່ອງ";
+      }
+
+      function errorText(request) {
+        if (request.syncStatus !== "sync_error" || !request.syncError) return "";
+        return `<p class="small" style="color: var(--red); margin-top: 4px">Error: ${request.syncError.slice(0, 160)}</p>`;
+      }
+
+      function retrySyncButton(request, index) {
+        if (request.syncStatus !== "sync_error" && request.syncStatus !== "local_only") return "";
+        return `<button class="small-btn" data-sync-retry="${index}" type="button">ລອງສົ່ງໃໝ່</button>`;
+      }
+
+      function renderRequests() {
+        if (!merchantRequests || !historyList) return;
+
+        merchantRequests.innerHTML = savedRequests.map((request, index) => {
+          const status = requestStatusLabel(request.status);
+          const actions = request.status === "pending" ? `
+            <div class="request-actions">
+              <button class="small-btn" data-request-action="rejected" data-request-index="${index}" type="button">ປະຕິເສດ</button>
+              <button class="small-btn" data-request-action="accepted" data-request-index="${index}" style="color: white; border-color: var(--primary); background: var(--primary)" type="button">ຮັບງານ</button>
+            </div>
+          ` : "";
+
+          return `
+            <div class="request">
+              <div>
+                <strong>${request.vehicle}</strong>
+                <p>${request.problem} · ${request.location} · ${request.phone}${syncLabel(request.syncStatus)}</p>
+                ${errorText(request)}
+                ${retrySyncButton(request, index)}
+                ${actions}
+              </div>
+              <span class="pill ${status.className}">${status.text}</span>
+            </div>
+          `;
+        }).join("");
+
+        const generatedHistory = savedRequests.map((request) => {
+          const status = requestStatusLabel(request.status);
+          return `
+            <div class="history-item" data-dynamic="true">
+              <div>
+                <strong>${request.problem}</strong>
+                <p class="small">${request.vehicle} · ${request.location} · ${request.createdAt}${syncLabel(request.syncStatus)}</p>
+                ${errorText(request)}
+                ${retrySyncButton(request, savedRequests.indexOf(request))}
+              </div>
+              <span class="pill ${status.className}">${status.text}</span>
+            </div>
+          `;
+        }).join("");
+
+        const staticItems = historyList.querySelectorAll(".history-item:not([data-dynamic])");
+        historyList.innerHTML = generatedHistory + Array.from(staticItems).map((item) => item.outerHTML).join("");
+
+        if (requestDataPreview) {
+          requestDataPreview.textContent = JSON.stringify(savedRequests, null, 2);
+        }
+      }
+
+      function refreshActionButtons() {
+        document.querySelectorAll("[data-go]").forEach((button) => {
+          button.onclick = () => showScreen(button.dataset.go);
+        });
+      }
+
+      document.querySelectorAll(".rescue-option").forEach((button) => {
+        button.addEventListener("click", () => {
+          document.querySelectorAll(".rescue-option").forEach((item) => item.classList.remove("active"));
+          button.classList.add("active");
+          document.getElementById("rescueProblem").value = button.textContent.trim();
+        });
+      });
+
+      if (rescueForm) {
+        rescueForm.addEventListener("submit", (event) => {
+          event.preventDefault();
+          const request = {
+            vehicle: document.getElementById("rescueVehicle").value,
+            problem: document.getElementById("rescueProblem").value,
+            location: document.getElementById("rescueLocation").value,
+            phone: document.getElementById("rescuePhone").value,
+            createdAt: new Date().toLocaleString("lo-LA", { dateStyle: "medium", timeStyle: "short" }),
+            status: "pending",
+            syncStatus: "saving",
+          };
+          savedRequests.unshift(request);
+          saveRequests(savedRequests);
+          renderRequests();
+          rescueNotice.classList.add("show");
+          sendRequestToSupabase(request).then(() => {
+            saveRequests(savedRequests);
+            renderRequests();
+          });
+          setTimeout(() => showScreen("history"), 900);
+        });
+      }
+
+      if (saveSupabaseConfigButton) {
+        saveSupabaseConfigButton.addEventListener("click", () => {
+          localStorage.setItem("vRepairSupabaseConfig", JSON.stringify({
+            url: supabaseUrlInput.value.trim(),
+            anonKey: supabaseAnonKeyInput.value.trim(),
+          }));
+          supabaseNotice.classList.add("show");
+        });
+      }
+
+      document.addEventListener("click", (event) => {
+        const actionButton = event.target.closest("[data-request-action]");
+        const retryButton = event.target.closest("[data-sync-retry]");
+
+        if (retryButton) {
+          const retryIndex = Number(retryButton.dataset.syncRetry);
+          if (!savedRequests[retryIndex]) return;
+          savedRequests[retryIndex].syncStatus = "saving";
+          saveRequests(savedRequests);
+          renderRequests();
+          sendRequestToSupabase(savedRequests[retryIndex]).then(() => {
+            saveRequests(savedRequests);
+            renderRequests();
+          });
+          return;
+        }
+
+        if (!actionButton) return;
+
+        const index = Number(actionButton.dataset.requestIndex);
+        if (!savedRequests[index]) return;
+        savedRequests[index].status = actionButton.dataset.requestAction;
+        saveRequests(savedRequests);
+        renderRequests();
+      });
+
+      navButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          showScreen(button.dataset.go);
+        });
+      });
+
+      renderRequests();
+      refreshActionButtons();
+    </script>
+  </body>
+</html>
